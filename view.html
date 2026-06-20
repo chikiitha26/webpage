@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add.html">Add Student</a>
+        <a href="view.html">View Students</a>
+        <a href="logout.html">Logout</a>
+    </nav><br/><br/>
+    <h1>Students List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>CGPA</th>
+                <th>Branch</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</body>
+<script>
+async function loadStudents() {
+    const response = await fetch("http://localhost:3000/students");
+    const students = await response.json();
+    const tbody = document.querySelector('tbody');
+    students.forEach(student => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.rollno}</td>
+            <td>${student.cgpa}</td>
+            <td>${student.branch}</td>
+            <td class="actions">
+                <button class="edit-btn" onclick="editStudent('${student.id}')">Edit</button>
+                <button class="delete-btn" onclick="deleteStudent('${student.id}')">Delete</button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+async function editStudent(id) {
+    window.location.href = "edit.html?id="+ id;
+}
+
+async function deleteStudent(id) {
+    await fetch("http://localhost:3000/students/" + id, {
+        method: "DELETE"
+    });
+    location.reload();
+}
+loadStudents();
+</script>
+</html>
