@@ -30,7 +30,7 @@
     const id = url.get("id");
         
     async function loadStudent() {
-        const res = await fetch("http://localhost:3000/students/" + id);
+        const res = await fetch("http://localhost:8080/students/" + id);
         const student = await res.json();
         document.getElementById("name").value = student.name;
         document.getElementById("rollno").value = student.rollno;
@@ -46,8 +46,11 @@
             cgpa: document.getElementById("cgpa").value,
             branch: document.getElementById("branch").value
         };
-        await fetch("http://localhost:3000/students/"+id, {
+        await fetch("http://localhost:8080/students/"+id, {
                     method: "PUT",
+                    headers:{
+                        "Content-type":"application/json"
+                    },
                     body: JSON.stringify(user),
                 })
                 alert("Student Updated Successfully!");

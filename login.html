@@ -12,18 +12,21 @@
         <a href="login.html">Login</a>
         <a href="register.html">Register</a>
     </nav><br/><br/>
-    <form onsubmit="validateLogin(event)">
-        Username : <input type ="text" id="username" required ><br/><br/>
-        Password : <input type="password" id="password" required><br/><br/>
-        <button type="submit">Login</button>
-    </form>
+   <form>
+    Username: <input type="text" id="username" required><br><br>
+    Password: <input type="password" id="password" required><br><br>
+
+    <button type="button" onclick="validateLogin(event)">Login</button>
+</form>
 </body>
 <script>
     async function validateLogin(event) {
         event.preventDefault();
         const username = document.getElementById('username').value;
         const password = document.getElementById('password').value;
-        const response = await fetch("http://localhost:3000/users");
+        //npx json-server --watch db.json
+
+        const response = await fetch("http://localhost:8080/users");
         const users = await response.json();
         if (users.some(user=>user.username === username && user.password === password)) {
             window.location.href = "dashboard.html";

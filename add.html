@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add.html">Add Student</a>
+        <a href="view.html">View Students</a>
+        <a href="logout.html">Logout</a>
+    </nav>
+
+    <br><br>
+
+    <!-- CHANGED: Removed action="view.html" -->
+    <!-- We will redirect after successful insertion -->
+    <form onsubmit="return validate(event)">
+
+        Name :
+        <input type="text" name="name"><br><br>
+
+        Roll Number :
+        <input type="text" name="rollno"><br><br>
+
+        CGPA :
+        <input type="text" name="cgpa"><br><br>
+
+        Branch :
+        <input type="text" name="branch"><br><br>
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+</body>
+
+<script>
+
+    async function validate(event) {
+
+        event.preventDefault();
+
+        const form = document.querySelector('form');
+
+        const name = form.name.value.trim();
+        const rollno = form.rollno.value.trim();
+        const cgpa = form.cgpa.value.trim();
+        const branch = form.branch.value.trim();
+
+        const nr = /^[A-Za-z ]{3,20}$/;
+
+        const rr = /^\w{10}$/;
+
+        const br = /^[A-Z]{3}$/;
+
+        if (!nr.test(name)) {
+            alert("Invalid Name");
+            return false;
+        }
+
+        if (!rr.test(rollno)) {
+            alert("Invalid Roll Number");
+            return false;
+        }
+
+        if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+            alert("CGPA must be between 0 and 10");
+            return false;
+        }
+
+        if (!br.test(branch)) {
+            alert("Branch should be 3 capital letters (Example: CSE)");
+            return false;
+        }
+
+        const student = {
+            name: name,
+            rollno: rollno,
+            cgpa: parseFloat(cgpa),
+            branch: branch
+        };
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/students",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(student)
+                }
+            );
+
+            if (response.ok) {
+
+                alert("Student Added Successfully");
+
+                // CHANGED: Redirect only after successful save
+                window.location.href = "view.html";
+
+            } else {
+
+                alert("Failed to Add Student");
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Cannot connect to Spring Boot Server");
+
+        }
+
+        return false;
+    }
+
+</script>
+
+</html>

@@ -1,81 +1,93 @@
+nav{
+    background-color: #4a90e2;
+    padding: 40px;
+}
 
-        nav{
-            background-color: rgb(14, 73, 110);
-            padding: 10px;
-        }
-        nav a{
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-            font-size: 20px;
-        }
-        nav a:hover{
-            color: yellow;
-        }
-        body{
-            text-align: center;
-            background-color: powderblue;
-            padding: 20px;
-        }
-        p{
-            font-size: 18px;
-            color: #333;
-        }
-        form{
-            display: inline-block;
-            margin-top: 20px;
-            padding: 40px;
-            background-color: white;
-            border: 1px solid #ccc;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        label{
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        input{
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        button{
-            width: 100%;
-            padding: 10px;
-            background-color: black;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        button:hover{
-         background-color: rgb(14, 73, 110);
-        }
-        table{
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            background-color: white;
-        }
-        th,td{
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-        }
-        table th{
-            background-color: #f2f2f2;
-        }
-        .actions{
-    display:flex;
-    gap:10px;
-    justify-content:center;
-    align-items:center;
+nav a{
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 20px;
+}
+
+nav a:hover{
+    color: #d6eaff;
+}
+
+body{
+    text-align: center;
+    background-color: #f4f6f8;
+    padding: 20px;
+}
+
+p{
+    font-size: 18px;
+    color: #555;
+}
+
+form{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+label{
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #357abd;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+th, td{
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th{
+    background-color: #e9ecef;
+}
+
+.actions{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
 }
 
 .actions button{
-    width:auto;
-    padding:8px 16px;
-    cursor:pointer;
+    width: auto;
+    padding: 8px 16px;
 }
